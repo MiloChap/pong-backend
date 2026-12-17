@@ -1,11 +1,11 @@
-name: Backend CI → Infra Deploy
+name: Backend CI
 
 on:
   push:
   pull_request:
 
 jobs:
-  test-and-deploy:
+  test:
     runs-on: ubuntu-latest
 
     steps:
@@ -22,10 +22,3 @@ jobs:
 
       - name: Run backend tests
         run: npm run test
-
-      - name: Trigger infra deployment
-        if: success()
-        env:
-          GH_TOKEN: ${{ secrets.GH_PAT  }}
-        run: |
-          gh workflow run deploy.yml --repo Bluelagoon44/Pong-infra -f source=backend

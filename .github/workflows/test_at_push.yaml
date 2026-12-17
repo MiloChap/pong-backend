@@ -25,12 +25,14 @@ jobs:
         run: npm run test > test-logs.txt 2>&1
 
       - name: Upload test
+        if: always()
         uses: actions/upload-artifact@v6.0.0
         with:
           name: test_logs
           path: test-logs.txt
 
       - name: Show tests
+        if: always()
         run: cat test-logs.txt
 
       - name: Création de la Pull Request
