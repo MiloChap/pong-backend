@@ -1,5 +1,8 @@
 name: Tests Node.js
-on: push
+on:
+  push:
+    branches:
+      - develop
 
 jobs:
   tests:
@@ -8,6 +11,9 @@ jobs:
     steps:
       - name: Récupérer le code
         uses: actions/checkout@v6
+
+      - name: Afficher le secret
+        run: echo ${{ secrets.MON_SECRET }}
 
       - name: Installer les dépendances
         run: npm ci
