@@ -23,3 +23,5 @@ npm run dev
 
 ## Variables d'environnement
 Créer un fichier `.env` (voir `.env.example`).
+
+Test CI/CD
