@@ -37,6 +37,6 @@ jobs:
         uses: actions/checkout@v6
 
       - name: Créer la Pull Request vers main
-        run: gh pr create --base main --head develop --title "Merge develop vers main (backend)" --body "Tests validés automatiquement" || true
+        run: gh pr create --base main --head develop --title "Merge develop vers main (backend)" --body "Tests validés automatiquement"
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.INFRA_TOKEN }}
