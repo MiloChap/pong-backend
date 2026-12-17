@@ -1,5 +1,8 @@
 name: Tests Node.js
-on: push
+on:
+  push:
+    branches:
+      - develop
 
 jobs:
   tests:
@@ -8,6 +11,9 @@ jobs:
     steps:
       - name: Récupérer le code
         uses: actions/checkout@v6
+
+      - name: Afficher le secret
+        run: echo ${{ secrets.MON_SECRET }}
 
       - name: Installer les dépendances
         run: npm ci
@@ -20,3 +26,17 @@ jobs:
         with:
           name: resultats-tests-back
           path: test-results.json
+
+  create-pr:
+    runs-on: ubuntu-latest
+    needs: tests
+    if: success()
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v6
+
+      - name: Créer la Pull Request vers main
+        run: gh pr create --base main --head develop --title "Merge develop vers main (backend)" --body "Tests validés automatiquement"
+        env:
+          GH_TOKEN: ${{ secrets.INFRA_TOKEN }}
