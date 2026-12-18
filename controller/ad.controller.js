@@ -5,6 +5,8 @@ const prisma = new PrismaClient();
 exports.deleteAd = async (req, res) => {
   const adId = parseInt(req.params.id, 10);
   const userId = req.userId;
+  console.log("Salut !!!!!!!!!!");
+  
   try {
     const ad = await prisma.ad.findUnique({ where: { id: adId } });
     if (!ad) return res.status(404).json({ message: "Annonce introuvable" });
