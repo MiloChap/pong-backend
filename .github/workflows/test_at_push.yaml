@@ -36,7 +36,7 @@ jobs:
         run: cat test-logs.txt
 
       - name: Création de la Pull Request
-        run: gh pr create --base main --head ${{ github.ref_name }} --title "Nouvelle fonctionnalité" --body "Cette pull request ajoute une nouvelle fonctionnalité." || true
+        run: gh pr create --base main --head ${{ github.ref_name }} --title "Nouvelle fonctionnalité" --body "Cette pull request ajoute une nouvelle fonctionnalité." 
         env:
           GH_TOKEN: ${{ secrets.GH_PAT }}
         
