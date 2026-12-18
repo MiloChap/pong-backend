@@ -5,7 +5,7 @@ const prisma = new PrismaClient();
 exports.deleteAd = async (req, res) => {
   const adId = parseInt(req.params.id, 10);
   const userId = req.userId;
-  console.log("Salut !!!!!!!!!!");
+  console.log("Salut !!");
   
   try {
     const ad = await prisma.ad.findUnique({ where: { id: adId } });
